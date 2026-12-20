@@ -1,4 +1,4 @@
-namespace core;
+namespace mail_dmarc_core;
 import std;
 
 fn domain_aligned(from_dom: const u8[:], auth_dom: const u8[:], strict: bool) -> bool {

@@ -1,6 +1,6 @@
 namespace mail_dmarc;
 import std;
-import .internal.core;
+import .internal.mail_dmarc_core;
 
 // Policy: 0=none, 1=quarantine, 2=reject
 // Disposition: 0=pass, 1=none, 2=quarantine, 3=reject
@@ -29,8 +29,8 @@ fn read_report(
     if policy < 0 || policy > 2 || from_domain.len == 0 {
         return DmarcVerdict { ok: false, rc: 1, .. };
     }
-    let spf_aligned = spf_pass && core::domain_aligned(from_domain, spf_domain, strict_mode);
-    let dkim_aligned = dkim_pass && core::domain_aligned(from_domain, dkim_domain, strict_mode);
+    let spf_aligned = spf_pass && mail_dmarc_core::domain_aligned(from_domain, spf_domain, strict_mode);
+    let dkim_aligned = dkim_pass && mail_dmarc_core::domain_aligned(from_domain, dkim_domain, strict_mode);
     let passed = spf_aligned || dkim_aligned;
     let disp = if passed { 0 } else { policy + 1 };
     return DmarcVerdict { ok: true, rc: 0, dmarc_pass: passed, disposition: disp };
