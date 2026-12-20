@@ -1,6 +1,6 @@
 # 有限域契约验证
 
-- 实现提交 `3afcf0d439da89056c4ea16c73830bc46bd57015`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `94017c7c3f74fc8861feed95b704bd6d362ce5b2`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为RFC 7489 DMARC 对齐与处置裁决：评估 SPF/DKIM 严格与宽松域对齐，按策略 p=none/quarantine/reject 输出最终处置。
 - [独立判据及枚举](model.k) 生成 32 个观察值，期望为真的有 24 个，为假的有 8 个。
 - 输入边界为SPF/DKIM 通过状态、严格/宽松域对齐及三种 DMARC 策略组合。
