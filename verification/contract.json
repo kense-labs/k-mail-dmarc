@@ -1,0 +1,8 @@
+{
+  "scope": "RFC 7489 DMARC 对齐与处置裁决：评估 SPF/DKIM 严格与宽松域对齐，按策略 p=none/quarantine/reject 输出最终处置。",
+  "domain": "SPF/DKIM 通过状态、严格/宽松域对齐及三种 DMARC 策略组合。",
+  "mutant": [
+    "spf_aligned || dkim_aligned",
+    "spf_aligned && dkim_aligned"
+  ]
+}
