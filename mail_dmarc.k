@@ -11,13 +11,13 @@ struct DmarcVerdict {
     disposition: i64  = 0,
 }
 
-fn dmarc_diagnostic(rc: i64) -> const u8[:] {
+inline fn dmarc_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_dmarc_policy_or_from_domain"; }
     return "unknown_dmarc_error";
 }
 
-fn read_report(
+inline fn read_report(
     policy:      i64,
     strict_mode: bool,
     from_domain: const u8[:],
